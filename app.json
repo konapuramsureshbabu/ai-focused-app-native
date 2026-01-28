@@ -1,0 +1,45 @@
+{
+    "expo": {
+        "name": "ai-focused-app",
+        "slug": "ai-focused-app",
+        "version": "1.0.0",
+        "orientation": "portrait",
+        "userInterfaceStyle": "automatic",
+        "splash": {
+            "resizeMode": "contain",
+            "backgroundColor": "#0f172a"
+        },
+        "assetBundlePatterns": [
+            "**/*"
+        ],
+        "ios": {
+            "supportsTablet": true,
+            "bundleIdentifier": "com.aifocusedapp"
+        },
+        "android": {
+            "adaptiveIcon": {
+                "backgroundColor": "#0f172a"
+            },
+            "package": "com.aifocusedapp"
+        },
+        "web": {
+            "bundler": "metro",
+            "output": "static"
+        },
+        "plugins": [
+            "expo-router",
+            "expo-secure-store",
+            [
+                "expo-notifications",
+                {
+                    "color": "#3b82f6"
+                }
+            ],
+            "expo-font"
+        ],
+        "experiments": {
+            "typedRoutes": true
+        },
+        "scheme": "aifocusedapp"
+    }
+}
