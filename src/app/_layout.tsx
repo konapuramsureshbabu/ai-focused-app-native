@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Stack, useRouter, useSegments } from 'expo-router';
+import { Stack, useRouter, useSegments, useRootNavigationState } from 'expo-router';
 import { AuthProvider } from '@context/AuthContext';
 import { useAuth } from '@hooks/useAuth';
 import Toast from 'react-native-toast-message';
@@ -17,9 +17,10 @@ function RootLayoutNav() {
     const { isAuthenticated, isLoading } = useAuth();
     const segments = useSegments();
     const router = useRouter();
+    const navigationState = useRootNavigationState();
 
     useEffect(() => {
-        if (isLoading) return;
+        if (isLoading || !navigationState?.key) return;
 
         const inAuthGroup = segments[0] === '(auth)';
 
@@ -31,9 +32,9 @@ function RootLayoutNav() {
             router.replace('/(app)');
         }
 
-        // Hide splash screen once auth is determined
+        // Hide splash screen once auth is determined and navigation is ready
         SplashScreen.hideAsync();
-    }, [isAuthenticated, isLoading, segments]);
+    }, [isAuthenticated, isLoading, segments, navigationState?.key]);
 
     useEffect(() => {
         // Request notification permissions on mount

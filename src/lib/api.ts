@@ -19,6 +19,7 @@ import {
 // Determine base URL based on platform
 const getBaseURL = (): string => {
     // For physical devices on the same network, use the laptop's local IP
+    // const laptopIP = '192.168.1.13';
     const laptopIP = '192.168.0.242';
     const url = Platform.OS === 'web' ? 'http://localhost:8000' : `http://${laptopIP}:8000`;
     const finalUrl = process.env.API_BASE_URL || url;

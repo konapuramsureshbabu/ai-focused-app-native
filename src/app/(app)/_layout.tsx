@@ -8,11 +8,6 @@ export default function AppLayout() {
     const { isAuthenticated } = useAuth();
     const router = useRouter();
 
-    useEffect(() => {
-        if (!isAuthenticated) {
-            router.replace('/(auth)/login');
-        }
-    }, [isAuthenticated]);
 
     return (
         <Tabs
